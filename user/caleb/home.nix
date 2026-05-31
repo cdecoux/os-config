@@ -65,7 +65,7 @@ in {
         sops
         go-task
         obsidian
-        pkgs.godot
+        pkgs.godot_4-mono
         pkgs.tenacity
         pkgs.guvcview
         pkgs.jetbrains-toolbox
