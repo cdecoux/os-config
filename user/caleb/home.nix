@@ -37,7 +37,10 @@ in {
     programs.home-manager.enable = true;
     programs.firefox.enable = true;
     programs.firefox.configPath = "${config.xdg.configHome}/mozilla/firefox";
-
+    programs.direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+    };
     # Home Manager needs a bit of information about you and the paths it should
     # manage.
     home = {
@@ -50,7 +53,6 @@ in {
       };
       packages = with pkgs; [
         gcc
-        dotnet-sdk_8
         discord
         tdrop
         synology-drive-client
@@ -65,11 +67,16 @@ in {
         sops
         go-task
         obsidian
+        (pkgs.dotnetCorePackages.combinePackages [
+          pkgs.dotnetCorePackages.sdk_10_0
+          pkgs.dotnetCorePackages.sdk_8_0
+        ])
         pkgs.godot_4-mono
         pkgs.tenacity
         pkgs.guvcview
         pkgs.jetbrains-toolbox
         pkgs.gnomeExtensions.appindicator
+        pkgs.nodejs
       ];
 
       file = {
@@ -78,6 +85,15 @@ in {
           target = linkedDotfilesPath;
         };
       };
+    };
+
+    i18n.inputMethod = {
+      enabled = "fcitx5";
+      fcitx5.addons = with pkgs; [
+        fcitx5-chewing
+        fcitx5-rime
+        rime-data
+      ];
     };
 
     dconf.settings = {
