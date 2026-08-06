@@ -6,6 +6,7 @@
     7777 # Terraria Server
     8080 # Service Port
     8091 # Service Port
+    25565 # Minecraft
   ];
 
   networking.firewall.allowedUDPPorts = [

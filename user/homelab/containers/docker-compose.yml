@@ -129,6 +129,23 @@ services:
       - /run/dbus:/run/dbus:ro
 
 
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: minecraft
+    restart: unless-stopped
+    environment:
+      - EULA=TRUE
+      - TYPE=FABRIC
+      - VERSION=LATEST
+      - MEMORY=4G
+      - TZ=${TZ}
+      - ENABLE_RCON=true
+      - RCON_PASSWORD=${MC_RCON_PASSWORD}
+    ports:
+      - 25565:25565
+    volumes:
+      - /home/admin/minecraft-data:/data
+
 #  discord-bot:
 #    image: localhost:5000/discord-bot:v1.0.1
 #    container_name: discord-bot

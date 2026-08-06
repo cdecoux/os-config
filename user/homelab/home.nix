@@ -15,6 +15,7 @@ in {
   imports = [
     ./gitconfig.nix
     ./homelab-services.nix
+    ./minecraft-backup.nix
   ];
 
   # Let Home Manager install and manage itself.
