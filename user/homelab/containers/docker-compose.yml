@@ -146,6 +146,12 @@ services:
     volumes:
       - /home/admin/minecraft-data:/data
 
+  playit:
+    image: ghcr.io/playit-cloud/playit-agent:1.0
+    network_mode: host
+    environment:
+    - SECRET_KEY=${PLAYIT_SECRET_KEY}
+
 #  discord-bot:
 #    image: localhost:5000/discord-bot:v1.0.1
 #    container_name: discord-bot
