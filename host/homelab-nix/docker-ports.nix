@@ -11,5 +11,6 @@
 
   networking.firewall.allowedUDPPorts = [
     7777 # Terraria Server
+    19132 # Minecraft Bedrock (GeyserMC)
   ];
 }

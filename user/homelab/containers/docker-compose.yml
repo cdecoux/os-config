@@ -130,6 +130,8 @@ services:
 
 
   minecraft:
+    stdin_open: true
+    tty: true
     image: itzg/minecraft-server:latest
     container_name: minecraft
     restart: unless-stopped
@@ -141,8 +143,18 @@ services:
       - TZ=${TZ}
       - ENABLE_RCON=true
       - RCON_PASSWORD=${MC_RCON_PASSWORD}
+      - REMOVE_OLD_MODS=TRUE
+      - MODRINTH_DOWNLOAD_DEPENDENCIES=required
+      - |
+        MODRINTH_PROJECTS=
+          fabric-api
+          lithium
+          chunky
+          geyser:beta
+          floodgate:beta
     ports:
       - 25565:25565
+      - 19132:19132/udp
     volumes:
       - /home/admin/minecraft-data:/data
 
