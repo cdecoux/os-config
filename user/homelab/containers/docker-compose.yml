@@ -164,12 +164,12 @@ services:
     environment:
     - SECRET_KEY=${PLAYIT_SECRET_KEY}
 
-#  discord-bot:
-#    image: localhost:5000/discord-bot:v1.0.1
-#    container_name: discord-bot
-#    pull_policy: always
-#    restart: unless-stopped
-#    environment:
-#      - DISCORD_TOKEN=${DISCORD_TOKEN}
-#      - DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID}
+  discord-bot:
+    image: homelab-nix:5000/discord-bot:latest
+    container_name: discord-bot
+    pull_policy: always
+    restart: unless-stopped
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID}
 
