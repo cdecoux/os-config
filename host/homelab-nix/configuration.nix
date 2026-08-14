@@ -8,6 +8,7 @@
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
     (modulesPath + "/profiles/qemu-guest.nix")
+    ../common
     ./disko.nix
     ./networking.nix
     ./nfs.nix
@@ -47,28 +48,7 @@
   };
   security.sudo.wheelNeedsPassword = false;
 
-  environment.systemPackages = with pkgs; [
-    htop
-    curl
-    git
-    usbutils
-    lshw
-    toybox
-  ];
-
-  virtualisation.docker = {
-    enable = true;
-    # Customize Docker daemon settings using the daemon.settings option
-    daemon.settings = {
-      log-driver = "journald";
-
-      features = {
-        containerd-snapshotter = true;
-      };
-
-      insecure-registries = ["homelab-nix:5000"];
-    };
-  };
+  virtualisation.docker.daemon.settings.log-driver = "journald";
 
   virtualisation.oci-containers.containers = {
     portainer = {
@@ -95,5 +75,4 @@
     };
   };
   system.stateVersion = "25.05";
-  nix.settings.experimental-features = ["nix-command" "flakes"];
 }

@@ -9,7 +9,10 @@
   outputs,
   ...
 }: {
-  imports = [./hardware-configuration.nix];
+  imports = [
+    ../common
+    ./hardware-configuration.nix
+  ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -86,16 +89,11 @@
     # no need to redefine it in your config for now)
     #media-session.enable = true;
   };
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
   environment.systemPackages = with pkgs; [
-    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    lshw
+    vim
     wget
-    git
     gnumake
-    toybox
-    pkgs.home-manager
+    home-manager
   ];
   services.flatpak.enable = true;
   system.activationScripts = {
@@ -114,19 +112,6 @@
     description = "Caleb DeCoux";
     extraGroups = ["networkmanager" "wheel" "docker"];
     shell = pkgs.zsh;
-  };
-
-  virtualisation.docker = {
-    enable = true;
-  };
-
-  # Enable containerd image store
-  virtualisation.docker.daemon.settings = {
-    features = {
-      containerd-snapshotter = true;
-    };
-
-    insecure-registries = ["homelab-nix:5000"];
   };
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -156,5 +141,4 @@
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "25.05"; # Did you read the comment?
 
-  nix.settings.experimental-features = ["nix-command" "flakes"];
 }
