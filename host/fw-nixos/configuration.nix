@@ -28,6 +28,10 @@
 
   programs.steam = {
     enable = true;
+    extraPackages = with pkgs; [
+      hidapi
+    ];
+    extest.enable = true;
   };
 
   # Enable networking
