@@ -89,12 +89,6 @@
     # no need to redefine it in your config for now)
     #media-session.enable = true;
   };
-  environment.systemPackages = with pkgs; [
-    vim
-    wget
-    gnumake
-    home-manager
-  ];
   services.flatpak.enable = true;
   system.activationScripts = {
     flatpak = {
@@ -140,5 +134,4 @@
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "25.05"; # Did you read the comment?
-
 }

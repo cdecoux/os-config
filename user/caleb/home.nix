@@ -64,8 +64,6 @@ in {
         vscode
         claude-code
         code-cursor
-        sops
-        go-task
         obsidian
         (pkgs.dotnetCorePackages.combinePackages [
           pkgs.dotnetCorePackages.sdk_10_0

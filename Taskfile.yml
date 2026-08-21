@@ -7,14 +7,14 @@ tasks:
       TARGET_HOST: '{{index .MATCH 1}}'
     cmds:
       - nixos-rebuild switch --flake .#{{.NIXCONFIG_NAME}} --target-host {{ .TARGET_HOST }} --use-remote-sudo {{.CLI_ARGS}}
-  
+
   build:*:*:
     vars:
       NIXCONFIG_NAME: '{{index .MATCH 0}}'
       TARGET_HOST: '{{index .MATCH 1}}'
     cmds:
       - nixos-rebuild build --flake .#{{.NIXCONFIG_NAME}} --target-host {{ .TARGET_HOST }} --use-remote-sudo {{.CLI_ARGS}}
-  
+
   install:*:*:
     vars:
       NIXCONFIG_NAME: '{{index .MATCH 0}}'
@@ -23,8 +23,13 @@ tasks:
       nix run github:nix-community/nixos-anywhere -- \
       --generate-hardware-config nixos-generate-config ./host/{{.NIXCONFIG_NAME}}/hardware-configuration.nix \
       --flake .#{{.NIXCONFIG_NAME}} --target-host {{.TARGET_HOST}} {{.CLI_ARGS}}
-  
+
+
+  update:
+    cmds:
+      - nix flake update
+
   vm:
-    cmds: 
+    cmds:
       - nixos-rebuild build-vm --flake .#homelab-nix
       - QEMU_NET_OPTS="hostfwd=tcp::2222-:22,hostfwd=tcp::8000-:8000,hostfwd=tcp::9443-:9443" result/bin/run-homelab-nix-vm

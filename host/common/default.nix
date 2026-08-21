@@ -14,6 +14,8 @@
     usbutils
     bind
     fastfetch
+    go-task
+    sops
   ];
 
   virtualisation.docker = {
