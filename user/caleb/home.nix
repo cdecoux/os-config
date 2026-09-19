@@ -54,6 +54,7 @@ in {
       packages = with pkgs; [
         gcc
         discord
+        pkgs.spotify
         tdrop
         synology-drive-client
         moonlight-qt
