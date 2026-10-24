@@ -78,14 +78,14 @@
       homelab-nix = let
         system = "x86_64-linux";
       in
-        nixpkgs-25.lib.nixosSystem {
+        nixpkgs.lib.nixosSystem {
           specialArgs = {inherit inputs outputs;};
           inherit system;
           modules = [
             disko.nixosModules.disko
             ./host/homelab-nix/configuration.nix
             sops-nix.nixosModules.sops
-            home-manager-25.nixosModules.home-manager
+            home-manager.nixosModules.home-manager
             neovim-nix.nixosModule
             {
               nvim.enable = true;

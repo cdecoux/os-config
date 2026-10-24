@@ -2,7 +2,7 @@
 # Note: Using ROCm 6.0 with HSA_OVERRIDE_GFX_VERSION workaround for deprecated Polaris GPU
 {pkgs, ...}: let
   # Use ROCm 6.0 explicitly to match container version
-  rocmPackages = pkgs.rocmPackages_6;
+  rocmPackages = pkgs.rocmPackages;
 in {
   # Enable AMD GPU kernel modules
   boot.initrd.kernelModules = ["amdgpu"];
