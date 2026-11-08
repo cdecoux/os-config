@@ -36,9 +36,7 @@
   outputs = {
     self,
     nixpkgs,
-    nixpkgs-25,
     home-manager,
-    home-manager-25,
     alejandra,
     neovim-nix,
     sops-nix,
