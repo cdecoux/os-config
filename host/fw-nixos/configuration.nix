@@ -11,15 +11,13 @@
 }: {
   imports = [
     ../common
+    ./networking.nix
     ./hardware-configuration.nix
   ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-
-  networking.hostName = "fw-nixos"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   nixpkgs = {
     # Configure your nixpkgs instance
@@ -36,9 +34,6 @@
     ];
     extest.enable = true;
   };
-
-  # Enable networking
-  networking.networkmanager.enable = true;
 
   # Set your time zone.
   time.timeZone = "America/Chicago";
