@@ -27,12 +27,31 @@
     };
   };
 
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+    extraPackages = with pkgs; [
+      mesa
+      libva
+    ];
+  };
+
   programs.steam = {
     enable = true;
     extraPackages = with pkgs; [
       hidapi
     ];
     extest.enable = true;
+  };
+
+  programs.obs-studio = {
+    enable = true;
+    enableVirtualCamera = true;
+    plugins = with pkgs.obs-studio-plugins; [
+      obs-pipewire-audio-capture
+      obs-vaapi
+      obs-vkcapture
+    ];
   };
 
   # Set your time zone.
@@ -99,7 +118,7 @@
   users.users.caleb = {
     isNormalUser = true;
     description = "Caleb DeCoux";
-    extraGroups = ["networkmanager" "wheel" "docker"];
+    extraGroups = ["networkmanager" "wheel" "docker" "video"];
     shell = pkgs.zsh;
   };
 

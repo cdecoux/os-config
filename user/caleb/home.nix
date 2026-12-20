@@ -50,6 +50,7 @@ in {
       stateVersion = "23.05";
       sessionVariables = {
         EDITOR = "vim";
+        GSETTINGS_SCHEMA_DIR = "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.pname}-${pkgs.gtk3.version}/glib-2.0/schemas";
       };
       packages = with pkgs; [
         gcc
@@ -61,7 +62,7 @@ in {
         easyeffects
         bitwarden-desktop
         arduino
-        libreoffice-still
+        libreoffice-fresh
         vscode
         claude-code
         code-cursor
@@ -76,6 +77,10 @@ in {
         pkgs.jetbrains-toolbox
         pkgs.gnomeExtensions.appindicator
         pkgs.nodejs
+        pkgs.losslesscut-bin
+        pkgs.obs-cmd
+        pkgs.kdePackages.kdenlive
+        pkgs.gtk3
       ];
 
       file = {
@@ -91,15 +96,45 @@ in {
       fcitx5.addons = with pkgs; [
         fcitx5-rime
         rime-data
-        rime-emoji
-        rime-ice
-        pkgs.rime-zhwiki
       ];
     };
 
     dconf.settings = {
       "org/gnome/shell" = {
         enabled-extensions = ["appindicatorsupport@rgcjonas.gmail.com"];
+      };
+
+      "org/gnome/settings-daemon/plugins/media-keys" = {
+        custom-keybindings = [
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/"
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/"
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/"
+        ];
+      };
+
+      "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
+        name = "OBS Save Replay Buffer";
+        command = "${pkgs.obs-cmd}/bin/obs-cmd --websocket obsws://127.0.0.1:4455 replay save";
+        binding = "<Alt>F1";
+      };
+
+      "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1" = {
+        name = "Kitty Dropdown Terminal";
+        command = "tdrop -mta kitty --listen-on unix:/tmp/kitty.sock";
+        binding = "<Alt>grave";
+      };
+
+      "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2" = {
+        name = "OBS Start Replay Buffer";
+        command = "${pkgs.obs-cmd}/bin/obs-cmd --websocket obsws://127.0.0.1:4455 replay start";
+        binding = "<Alt>F9";
+      };
+
+      "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3" = {
+        name = "OBS Stop Replay Buffer";
+        command = "${pkgs.obs-cmd}/bin/obs-cmd --websocket obsws://127.0.0.1:4455 replay stop";
+        binding = "<Alt>F11";
       };
     };
   };
