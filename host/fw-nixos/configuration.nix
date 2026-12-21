@@ -13,6 +13,9 @@
     ../common
     ./networking.nix
     ./hardware-configuration.nix
+    # Steam Controller passthrough to the Windows gaming PC. Parked -- see the
+    # notes at the top of usbip.nix before re-enabling.
+    # ./usbip.nix
   ];
 
   # Bootloader.
