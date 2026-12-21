@@ -17,6 +17,7 @@ in {
     ./apps/zsh.nix
     ./apps/kitty.nix
     ./apps/solaar.nix
+    ./apps/mic-stream.nix
   ];
 
   config = {
